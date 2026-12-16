@@ -276,13 +276,13 @@ p {
 
 .links-container {
     position: absolute;
-    left: 10vw;
-    top: calc(10vh - (var(--navbar-height) / 2));
+    left: 0;
+    bottom: var(--navbar-height);
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
     align-content: center;
-    width: 80vw;
+    width: 100vw;
     height: 80vh;
     align-items: center;
     justify-content: center;
@@ -293,10 +293,17 @@ p {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-width: 8rem;
+    width: 8rem;
     cursor: pointer;
-    padding: 1rem;
+    padding: 0.5rem;
     box-sizing: border-box;
+}
+
+@media screen and (min-width: 1280px) {
+    .links-container {
+        left: 10vw;
+        width: 80vw;
+    }
 }
 
 .links-container div img {
@@ -308,6 +315,7 @@ p {
 }
 .links-container div p {
     color: var(--links-text-color);
+    font-size: 0.8rem;
 }
 
 .links-page {
@@ -319,7 +327,7 @@ p {
 .clock-base {
     position: absolute;
     left: 50vw;
-    top: 2rem;
+    top: 1rem;
     transform: translateX(-50%);
     font-family: "DSEG14";
     color: var(--links-clock-color);
@@ -330,8 +338,8 @@ p {
 
     background-color: var(--links-clock-bg);
     border-radius: 1rem;
-    padding: 1rem;
-    user-select: none;
+    padding: 0.5rem;
+    pointer-events: none;
 }
 
 .ampm {

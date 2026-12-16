@@ -134,10 +134,11 @@ export default class LinksPage extends Page {
     for (const key of Object.keys(this.links.getAll())) {
       const data = this.links.get(key);
       const div = document.createElement("div");
+      div.title = data.title;
       const img = document.createElement("img");
       const p = document.createElement("p");
       img.src = data.thumbnail;
-      p.innerText = truncate(data.title.trim());
+      p.innerText = truncate(data.title.trim(), 15);
       div.appendChild(img);
       div.appendChild(p);
       div.onclick = () =>
@@ -145,7 +146,6 @@ export default class LinksPage extends Page {
           data.url.startsWith("http") ? data.url : "https://" + data.url,
           "_blank",
         );
-      div.title = data.url;
       this.container.appendChild(div);
     }
   }
